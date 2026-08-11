@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+:root {
+  /* Maroon brand — accents, buttons, links */
+  --primary: #8e1c24;
+  --primary-dark: #6f151c;
+  /* Deep maroon — large surfaces, overlays, CTAs */
+  --brand-deep: #6b1419;
+  --brand-deeper: #4f0f13;
+  --secondary: #c9a227;
+  --secondary-soft: #e8d48a;
+  --accent: #7ac142;
+  --background: #f5f2ec;
+  --surface: #fffcf8;
+  --text-primary: #1e1e1e;
+  --text-secondary: #6b7280;
+  --border: #e8e2d8;
+  --overlay: rgba(14, 8, 8, 0.62);
+  --bg-warm: #f3efe8;
+  --bg-cream: #f7f1e8;
+  --bg-care: #f3f7f0;
+  --bg-footer: #1c1c1c;
+  --shadow-card: 0 10px 30px rgba(40, 24, 16, 0.05);
+  --shadow-hover: 0 18px 40px rgba(40, 24, 16, 0.1);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-deeper: var(--brand-deeper);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-bg-warm: var(--bg-warm);
+  --color-bg-cream: var(--bg-cream);
+  --color-bg-care: var(--bg-care);
+  --color-bg-footer: var(--bg-footer);
+  --font-heading: var(--font-playfair);
+  --font-sans: var(--font-inter);
+  --radius-card: 1.25rem;
+  --shadow-soft: var(--shadow-card);
+  --shadow-lift: var(--shadow-hover);
+  --max-site: 90rem;
+  --max-content: 75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 18%, white);
+    color: var(--primary-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-playfair), Georgia, serif;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+}
+
+@layer utilities {
+  .container-site {
+    width: 100%;
+    max-width: var(--max-site);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-site {
+      padding-inline: 3rem;
+    }
+  }
+
+  .container-content {
+    width: 100%;
+    max-width: var(--max-content);
+    margin-inline: auto;
+  }
+
+  .section-space {
+    padding-block: 3rem; /* 48px mobile */
+  }
+
+  @media (min-width: 768px) {
+    .section-space {
+      padding-block: 4rem; /* 64px tablet */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-space {
+      padding-block: 5rem; /* 80px desktop */
+    }
+  }
+
+  .company-shell {
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    padding: 1.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .company-shell {
+      padding: 2.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .company-shell {
+      padding: 4rem;
+    }
+  }
+
+  .companies-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .companies-stack {
+      gap: 6rem;
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .gradient-atmosphere {
+    background:
+      radial-gradient(
+        ellipse 80% 50% at 10% 0%,
+        color-mix(in srgb, var(--primary) 8%, transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 90% 10%,
+        color-mix(in srgb, var(--secondary) 12%, transparent),
+        transparent 50%
+      ),
+      var(--background);
+  }
+
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes voices-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-voices-marquee {
+    animation: voices-marquee 45s linear infinite;
+  }
+
+  @keyframes ripple {
+    to {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  .btn-ripple::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle at var(--x, 50%) var(--y, 50%),
+      rgba(255, 255, 255, 0.35),
+      transparent 40%
+    );
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .btn-ripple:active::after {
+    animation: ripple 0.55s ease-out;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .director-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+
+  .director-bullet {
+    display: inline-block;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 999px;
+    background: rgba(142, 28, 36, 0.22);
+    transition: width 0.35s ease, background 0.35s ease, height 0.35s ease;
+  }
+
+  .director-bullet.swiper-pagination-bullet-active,
+  .director-bullet-active {
+    width: 2.75rem;
+    height: 0.95rem;
+    background: #8e1c24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
